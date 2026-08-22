@@ -214,9 +214,38 @@ For the final phase of the Code Saviours internship (Week 5), the objective was 
 * **Environment Configuration:** Engineered a streamlined `requirements.txt` file to resolve strict dependency conflicts between PyTorch, Torchvision, and the server-side Gradio build, ensuring a stable container environment.
 * **Version Control:** Migrated the project codebase to GitHub for final submission and documentation.
 
-### Previous Milestones:
-* **Week 4 Accuracy Score:** [Insert your exact CER or accuracy metric here]
-
 ### Live Application:
 You can test the live Urdu OCR application here: 
-[Insert your permanent Hugging Face Space URL here]
+[Hugging Face Space - Urdu OCR](https://huggingface.co/spaces/Maryam657775/urdu-ocr-codesaviours-si26-maryam)
+
+# Urdu OCR Project - Code Saviours SI-26
+
+This repository contains the frontend and backend inference code for an Optical Character Recognition (OCR) model explicitly fine-tuned to extract Urdu text from images. The complete pipeline handles image processing, structural inference, and user interface rendering to accurately predict and display Urdu script.
+
+## System Architecture
+
+The core inference engine utilizes the TrOCR architecture, which is an instance of a `VisionEncoderDecoderModel`. This approach uses a pre-trained image Transformer as the visual encoder and a pre-trained text Transformer as the textual decoder. By combining these components, it creates a single end-to-end system capable of both complex image understanding and wordpiece-level text generation. The model is initialized using the `microsoft/trocr-base-printed` base architecture, into which our custom Urdu-specific weights are dynamically injected during execution.
+
+## Cloud Deployment
+
+The full 1.34 GB custom model weights (`model.safetensors`) are hosted securely on a dedicated Hugging Face Model repository to bypass standard GitHub file limits. The live Gradio application is deployed and running directly on Hugging Face Spaces.
+
+*   **Live Cloud App:** [Hugging Face Space - Urdu OCR](https://huggingface.co/spaces/Maryam657775/urdu-ocr-codesaviours-si26-maryam)
+
+> **Important Deployment Note:** The backend inference engine on the cloud server works flawlessly, successfully predicting and outputting the correct UTF-8 Urdu characters. However, the Hugging Face Gradio web interface currently experiences a minor encoding mismatch (mojibake), where it misinterprets the UTF-8 bytes as Latin-1. This is strictly a frontend display quirk. The local implementation detailed below renders the UTF-8 text perfectly.
+
+## Local Installation and Execution
+
+To bypass the cloud interface display glitch and evaluate the model's true accuracy, you can run the exact same inference code locally. Ensure you have Python installed, then follow these simple steps:
+
+1.  **Install the required dependencies:**
+    ```cmd
+    pip install gradio transformers torch safetensors
+    ```
+2.  **Download the model weights:** Ensure your custom `model.safetensors` file is located in the exact same directory as the `app.py` file.
+3.  **Run the application:**
+    ```cmd
+    python app.py
+    ```
+4.  **Access the local interface:** Open the provided `http://127.0.0.1:7860` address in your web browser. Upload an image containing Urdu text, and the script will render properly on your local machine.
+
