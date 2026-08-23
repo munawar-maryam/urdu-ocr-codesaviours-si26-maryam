@@ -249,3 +249,12 @@ To bypass the cloud interface display glitch and evaluate the model's true accur
     ```
 4.  **Access the local interface:** Open the provided `http://127.0.0.1:7860` address in your web browser. Upload an image containing Urdu text, and the script will render properly on your local machine.
 
+
+### 🎥 Live Demo Video
+
+https://github.com/user-attachments/assets/9d8fbd92-cfa2-4f8d-bf96-9da44624ecac
+
+
+
+
+
