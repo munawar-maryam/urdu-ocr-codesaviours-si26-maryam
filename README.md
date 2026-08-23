@@ -17,7 +17,7 @@ This project utilizes a fine-tuned version of the TrOCR (Transformer-based Optic
 ## Results
 * Successfully fine-tuned and deployed on Hugging Face Spaces with robust extraction capabilities for standard Urdu fonts.
 * Training loss decreased steadily across epochs, dropping from an initial batch high of 17.2922 down to an average final epoch loss of 3.5272.
-```bash python app.py ```bash
+```bash python app.py 
 Built by: Maryam Munawar | Code Saviours SI-26 | 2026
 
 ## How to run locally
