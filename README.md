@@ -1,10 +1,10 @@
 # Urdu OCR Text Extraction | Code Saviours SI-26
 
 ## What it does
-An Optical Character Recognition (OCR) pipeline that instantly extracts digital text from images of Urdu documents.
+An early prototype that tries to read Urdu text from images, built during my machine learning internship. It covers the whole pipeline: preparing images, fine-tuning a model, measuring it and putting it online. **It isn't accurate yet** (see Results).
 
 ## Why this matters
-Digitizing Urdu text is a notoriously difficult problem due to the complexity of the Nastaliq script. This tool bridges the gap, allowing physical Urdu documents to be digitized, searched, and edited instantly without manual data entry.
+Reading Urdu automatically is difficult because of how complex the Nastaliq script is. A tool that does it well would make printed Urdu documents searchable and editable.
 
 ## Live Demo & Walkthrough
 * **Live App:** [https://huggingface.co/spaces/Maryam657775/urdu-ocr-codesaviours-si26-maryam](https://huggingface.co/spaces/Maryam657775/urdu-ocr-codesaviours-si26-maryam)
@@ -12,14 +12,20 @@ Digitizing Urdu text is a notoriously difficult problem due to the complexity of
 https://github.com/user-attachments/assets/4775f985-aed6-4239-9836-f8b7cf4649a6
 
 ## How it works
-This project utilizes a fine-tuned version of the TrOCR (Transformer-based Optical Character Recognition) architecture. The model takes an image of Urdu text as input, processes the visual features using an image transformer, and decodes those features into a sequential string of Urdu characters using a language model head. 
+This project utilizes a fine-tuned version of the TrOCR (Transformer-based Optical Character Recognition) architecture. The model takes an image of Urdu text, processes it with an image transformer, and produces a string of Urdu characters using a language model head. 
 
 ## Results
-* Successfully fine-tuned and deployed on Hugging Face Spaces with robust extraction capabilities for standard Urdu fonts.
-* Training loss decreased steadily across epochs, dropping from an initial batch high of 17.2922 down to an average final epoch loss of 3.5272.
-```bash python app.py 
-Built by: Maryam Munawar | Code Saviours SI-26 | 2026
+| Test | Character Error Rate (lower is better) |
+|---|---|
+| Week 4, 40 held-out images | 119% |
+| Week 5, all 200 images (including the ones it was trained on) | 87% |
+
+Most characters are still read wrongly. The model was fine-tuned on only 200 labelled images, so the next step is a much larger dataset.
 
 ## How to run locally
 ```bash
 pip install gradio transformers torch safetensors pillow
+python app.py
+```
+
+Built by: Maryam Munawar | Code Saviours SI-26 | 2026
