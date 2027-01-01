@@ -20,7 +20,7 @@ This project utilizes a fine-tuned version of the TrOCR (Transformer-based Optic
 | Week 4, 40 held-out images | 119% |
 | Week 5, all 200 images (including the ones it was trained on) | 87% |
 
-Most characters are still read wrongly. The model was fine-tuned on only 200 labelled images, so the next step is a much larger dataset.
+Most characters are still read wrongly. The model was fine-tuned on only 160 labelled images (40 more were kept for testing), so the next step is a much larger dataset.
 
 ## How to run locally
 ```bash
