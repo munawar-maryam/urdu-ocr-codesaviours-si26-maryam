@@ -15,12 +15,15 @@ https://github.com/user-attachments/assets/4775f985-aed6-4239-9836-f8b7cf4649a6
 This project utilizes a fine-tuned version of the TrOCR (Transformer-based Optical Character Recognition) architecture. The model takes an image of Urdu text, processes it with an image transformer, and produces a string of Urdu characters using a language model head. 
 
 ## Results
-| Test | Character Error Rate (lower is better) |
-|---|---|
-| Week 4, 40 held-out images | 119% |
-| Week 5, all 200 images (including the ones it was trained on) | 87% |
+| Test | Character Error Rate (lower is better) | Images read exactly right |
+|---|---|---|
+| Original TrOCR, before Urdu training, 40 held-out images | 99% | 0 of 40 |
+| Fine-tuned model, 40 held-out images | 88% | 0 of 40 |
+| Fine-tuned model, all 200 images (including the ones it was trained on) | 87% | not counted |
 
-Most characters are still read wrongly. The model was fine-tuned on only 160 labelled images (40 more were kept for testing), so the next step is a much larger dataset.
+After training, the model writes in Urdu letters instead of English ones, but most of the letters are still wrong. It was fine-tuned on only 160 labelled images, so the next step is a much larger dataset.
+
+<sub>The first two rows are calculated from the predictions printed in the Week 4 notebook, over all characters together. Predictions there were cut off at about 20 to 30 tokens. The 1.19 average printed in that notebook belongs to the first row: those predictions are in English, which shows the original model was loaded.</sub>
 
 ## How to run locally
 ```bash
